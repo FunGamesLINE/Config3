@@ -36,6 +36,19 @@ def encode(command):
     return value.to_bytes(SIZES[a], "little")
 
 
+def translate(program):
+    """Переводит внутреннее представление в машинный код."""
+    machine_code = []
+    for command in program:
+        machine_code.append(encode(command))
+    return machine_code
+
+
+def format_bytes(data):
+    """Возвращает байты команды в виде строки: 0xBA, 0x17, 0x00."""
+    return ", ".join(f"0x{byte:02X}" for byte in data)
+
+
 def main():
     """Основная функция. Разбор аргументов командной строки."""
     parser = argparse.ArgumentParser(description="Ассемблер УВМ")
@@ -47,12 +60,13 @@ def main():
 
     with open(args.source, encoding="utf-8") as file:
         program = assemble(file.read())
+    machine_code = translate(program)
     with open(args.output, "wb") as file:
-        for command in program:
-            file.write(encode(command))
+        file.write(b"".join(machine_code))
+    print(f"Ассемблировано команд: {len(machine_code)}")
     if args.test:
-        for a, b in program:
-            print(f"A={a}, B={b}")
+        for command in machine_code:
+            print(format_bytes(command))
 
 
 if __name__ == "__main__":
