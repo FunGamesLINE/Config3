@@ -17,6 +17,7 @@ GT_RESULTS = [1, 0, 0]
 SOURCE_ADDRESS = 0
 TARGET_ADDRESS = 10
 VECTOR_SIZE = 8
+TEST_MEMORY = 759
 
 
 def make_code(text):
@@ -37,8 +38,8 @@ def run_command_test():
     """Проверяет команды загрузки константы, чтения и записи."""
     memory = [0] * DATA_SIZE
     run(make_code("LOAD 759\nWRITE 167\nREAD 167\nWRITE 168"), memory)
-    assert memory[167] == 759
-    assert memory[168] == 759
+    assert memory[167] == TEST_MEMORY
+    assert memory[168] == TEST_MEMORY
     print("Команды LOAD, READ и WRITE работают")
 
 
