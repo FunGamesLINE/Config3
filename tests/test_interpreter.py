@@ -3,7 +3,9 @@ from src.assembler import assemble, translate
 from src.interpreter import DATA_SIZE, decode, run
 
 COPY_FILE = "tests/copy_array.asm"
+GT_FILE = "tests/compare.asm"
 ARRAY = [11, 22, 33, 44, 55]
+GT_RESULTS = [1, 0, 0]
 SOURCE_ADDRESS = 0
 TARGET_ADDRESS = 10
 
@@ -18,6 +20,7 @@ def run_decode_test():
     assert decode(bytes([0xBA, 0x17, 0x00]), 0) == ((2, 759), 3)
     assert decode(bytes([0x8B, 0x06]), 0) == ((3, 209), 2)
     assert decode(bytes([0x3E, 0x05]), 0) == ((6, 167), 2)
+    assert decode(bytes([0xA8, 0x04]), 0) == ((0, 149), 2)
     print("Разбор команд соответствует спецификации")
 
 
@@ -42,7 +45,18 @@ def run_copy_test():
     print("Массив скопирован корректно")
 
 
+def run_gt_test():
+    """Проверяет команду ">" на программе из compare.asm."""
+    with open(GT_FILE, encoding="utf-8") as file:
+        code = make_code(file.read())
+    memory = [0] * DATA_SIZE
+    run(code, memory)
+    assert memory[:len(GT_RESULTS)] == GT_RESULTS
+    print("Команда GT работает")
+
+
 if __name__ == "__main__":
     run_decode_test()
     run_command_test()
     run_copy_test()
+    run_gt_test()

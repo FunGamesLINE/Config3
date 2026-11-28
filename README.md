@@ -16,7 +16,8 @@
 - `READ` — чтение значения из памяти по адресу в аккумулятор.
 - `WRITE` — запись значения аккумулятора в память по адресу.
 - `GT` — бинарная операция ">": первый операнд — значение в памяти по
-  адресу B, второй — аккумулятор, результат записывается по адресу B.
+  адресу B, второй — аккумулятор, результат (1 или 0) записывается по
+  адресу B.
 
 ## Описание функций и настроек
 
@@ -117,7 +118,7 @@ GT 149
 
 ```
 ./run.sh tests/copy_array.asm program.bin
-python3 src/interpreter.py program.bin dump.json 0 14
+py src/interpreter.py program.bin dump.json 0 14
 ```
 
 Файл `dump.json` (фрагмент):
@@ -135,5 +136,22 @@ python3 src/interpreter.py program.bin dump.json 0 14
   "12": 33,
   "13": 44,
   "14": 55
+}
+```
+
+Сравнение (`tests/compare.asm`):
+
+```
+./run.sh tests/compare.asm program.bin
+py src/interpreter.py program.bin dump.json 0 2
+```
+
+Файл `dump.json`:
+
+```
+{
+  "0": 1,
+  "1": 0,
+  "2": 0
 }
 ```

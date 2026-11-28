@@ -9,6 +9,7 @@ DATA_SIZE = 1024
 LOAD = 2
 READ = 3
 WRITE = 6
+GT = 0
 
 
 def decode(code, pc):
@@ -34,7 +35,10 @@ def execute(command, acc, memory):
     if a == WRITE:
         memory[b] = acc
         return acc
-    raise ValueError("Команда не реализована: A=" + str(a))
+    if a == GT:
+        memory[b] = int(memory[b] > acc)
+        return acc
+    raise ValueError("Неизвестная команда: A=" + str(a))
 
 
 def run(code, memory):
