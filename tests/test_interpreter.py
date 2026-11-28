@@ -4,10 +4,19 @@ from src.interpreter import DATA_SIZE, decode, run
 
 COPY_FILE = "tests/copy_array.asm"
 GT_FILE = "tests/compare.asm"
+VECTOR_TESTS = [
+    ("tests/vectors_1.asm", [1, 0, 0, 1, 0, 0, 1, 0],
+     [4, 3, 9, 0, 9, 5, 2, 4]),
+    ("tests/vectors_2.asm", [1, 1, 1, 1, 1, 1, 1, 1],
+     [1, 2, 3, 4, 5, 6, 7, 8]),
+    ("tests/vectors_3.asm", [0, 1, 0, 1, 0, 1, 0, 1],
+     [1, 99999, 7, 262142, 16, 14, 200, 0]),
+]
 ARRAY = [11, 22, 33, 44, 55]
 GT_RESULTS = [1, 0, 0]
 SOURCE_ADDRESS = 0
 TARGET_ADDRESS = 10
+VECTOR_SIZE = 8
 
 
 def make_code(text):
@@ -55,8 +64,21 @@ def run_gt_test():
     print("Команда GT работает")
 
 
+def run_vector_test():
+    """Проверяет поэлементное сравнение двух векторов длины 8."""
+    for path, result, second in VECTOR_TESTS:
+        with open(path, encoding="utf-8") as file:
+            code = make_code(file.read())
+        memory = [0] * DATA_SIZE
+        run(code, memory)
+        assert memory[:VECTOR_SIZE] == result
+        assert memory[VECTOR_SIZE:VECTOR_SIZE * 2] == second
+        print(f"{path}: результат {result}")
+
+
 if __name__ == "__main__":
     run_decode_test()
     run_command_test()
     run_copy_test()
     run_gt_test()
+    run_vector_test()

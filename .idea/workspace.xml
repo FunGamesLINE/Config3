@@ -4,13 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1aa94154-443b-4fab-8f69-39185842ed11" name="Changes" comment="feat: Implement stage 3">
-      <change afterPath="$PROJECT_DIR$/tests/ run_compare.bat" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/ run_compare.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/compare.asm" afterDir="false" />
+    <list default="true" id="1aa94154-443b-4fab-8f69-39185842ed11" name="Changes" comment="feat: Implement stage 4">
+      <change afterPath="$PROJECT_DIR$/tests/ run_vectors.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/run_vectors.bat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/vectors_1.asm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/vectors_2.asm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/vectors_3.asm" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/interpreter.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/interpreter.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/test_interpreter.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_interpreter.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -94,13 +95,22 @@
       <option name="project" value="LOCAL" />
       <updated>1795855375751</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="feat: Implement stage 4">
+      <option name="closed" value="true" />
+      <created>1795855772810</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1795855772810</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="feat: Implement stage 1" />
     <MESSAGE value="feat: Implement stage 2" />
     <MESSAGE value="feat: Implement stage 3" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: Implement stage 3" />
+    <MESSAGE value="feat: Implement stage 4" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: Implement stage 4" />
   </component>
 </project>
