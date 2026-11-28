@@ -1,0 +1,48 @@
+"""Тесты интерпретатора УВМ."""
+from src.assembler import assemble, translate
+from src.interpreter import DATA_SIZE, decode, run
+
+COPY_FILE = "tests/copy_array.asm"
+ARRAY = [11, 22, 33, 44, 55]
+SOURCE_ADDRESS = 0
+TARGET_ADDRESS = 10
+
+
+def make_code(text):
+    """Ассемблирует текст программы в байты."""
+    return b"".join(translate(assemble(text)))
+
+
+def run_decode_test():
+    """Проверяет разбор команд из спецификации."""
+    assert decode(bytes([0xBA, 0x17, 0x00]), 0) == ((2, 759), 3)
+    assert decode(bytes([0x8B, 0x06]), 0) == ((3, 209), 2)
+    assert decode(bytes([0x3E, 0x05]), 0) == ((6, 167), 2)
+    print("Разбор команд соответствует спецификации")
+
+
+def run_command_test():
+    """Проверяет команды загрузки константы, чтения и записи."""
+    memory = [0] * DATA_SIZE
+    run(make_code("LOAD 759\nWRITE 167\nREAD 167\nWRITE 168"), memory)
+    assert memory[167] == 759
+    assert memory[168] == 759
+    print("Команды LOAD, READ и WRITE работают")
+
+
+def run_copy_test():
+    """Проверяет программу копирования массива из copy_array.asm."""
+    with open(COPY_FILE, encoding="utf-8") as file:
+        code = make_code(file.read())
+    memory = [0] * DATA_SIZE
+    run(code, memory)
+    end = len(ARRAY)
+    assert memory[SOURCE_ADDRESS:SOURCE_ADDRESS + end] == ARRAY
+    assert memory[TARGET_ADDRESS:TARGET_ADDRESS + end] == ARRAY
+    print("Массив скопирован корректно")
+
+
+if __name__ == "__main__":
+    run_decode_test()
+    run_command_test()
+    run_copy_test()
